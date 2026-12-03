@@ -1,0 +1,37 @@
+# .github/workflows/pages.yml
+name: Deploy Pages
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'roadmap/**', 'mkdocs.yml', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      # The docs (MkDocs Material with sternbild-docs) are the whole Pages site until a landing
+      # page exists. --strict keeps the links honest.
+      - run: pip install mkdocs==1.6.1 mkdocs-material==9.8.1 mkdocs-awesome-nav==3.3.0 pymdown-extensions==13.1 "git+https://github.com/AhmedKhan-GH/organization@docs-v2.5.0#subdirectory=packages/sternbild-docs"
+      - run: sternbild-docs check-headings && sternbild-docs check-roadmap
+      - run: mkdocs build --strict
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/docs-site
+      - id: deployment
+        uses: actions/deploy-pages@v5

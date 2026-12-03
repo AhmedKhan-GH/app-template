@@ -1,0 +1,19 @@
+# .github/workflows/ci.yml
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install mkdocs==1.6.1 mkdocs-material==9.8.1 mkdocs-awesome-nav==3.3.0 pymdown-extensions==13.1 "git+https://github.com/AhmedKhan-GH/organization@docs-v2.5.0#subdirectory=packages/sternbild-docs"
+      - run: sternbild-docs check-headings && sternbild-docs check-roadmap
+      - run: mkdocs build --strict

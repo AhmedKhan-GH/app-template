@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=schema.json
+prefix: COR
+title: Core
+order: 1
+summary: This pillar holds the first features of the app.
+features:
+  - id: COR-01
+    title: First Feature
+    status: planned
+    scope: core
+    summary: The team replaces this feature with the first feature of the app.
+    depends_on: []
