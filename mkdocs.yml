@@ -32,7 +32,7 @@ watch:
 # The navigation follows the folders under docs/; a .nav.yml in a folder sets its order.
 # The sternbild plugin supplies the theme, brand icon, contents tree, and roadmap pages.
 # The shared bar and footer come from the organization site. Brand files are on the Sternbild
-# Assets page, https://ahmedkhan-gh.github.io/organization/assets/
+# Assets page, https://sternbild-org.github.io/organization/assets/
 # icon: the placeholder hexagon until the app has its own mark.
 # accent: a hex colour for the app. product_font: the display face of the app name, once it exists
 # (atlas, alidade, astrolabe, compass or caliper show their own faces).

@@ -5,7 +5,7 @@ App Name is a Sternbild app for App Purpose. Replace this paragraph with the des
 ## Links
 
 - [Docs site](https://ahmedkhan-gh.github.io/app-template/)
-- [Sternbild Assets](https://ahmedkhan-gh.github.io/organization/assets/)
+- [Sternbild Assets](https://sternbild-org.github.io/organization/assets/)
 
 ## Docs
 
